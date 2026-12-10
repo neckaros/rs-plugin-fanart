@@ -41,6 +41,7 @@ fn test_default_key_works() {
             name: Some("tmdb:550".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         }),
         credential: None,
         params: None,
@@ -62,6 +63,7 @@ fn test_movie_images_by_tmdb_id() {
             name: Some("tmdb:550".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         }),
         credential: None,
         params: None,
@@ -100,6 +102,7 @@ fn test_tv_images_by_tvdb_id() {
             name: Some("tvdb:81189".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         }),
         credential: None,
         params: None,
@@ -126,6 +129,7 @@ fn test_movie_no_id_returns_empty() {
             name: Some("Fight Club".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         }),
         credential: None,
         params: None,
@@ -147,6 +151,7 @@ fn test_serie_no_tvdb_returns_empty() {
             name: Some("Breaking Bad".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         }),
         credential: None,
         params: None,
@@ -168,6 +173,7 @@ fn test_metadata_returns_empty() {
             name: Some("tmdb:550".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         }),
         credential: None,
         params: None,

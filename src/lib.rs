@@ -18,12 +18,27 @@ use fanart::{
 
 const DEFAULT_API_KEY: &str = "a6eb2f1acb7b54550e498a9b37a574fa";
 
+/// The version Redseat shows for the plugin: the minor of the crate version
+/// (0.N.0 is version N), so a release can't report an older number.
+const PLUGIN_VERSION: u16 = parse_version(env!("CARGO_PKG_VERSION_MINOR"));
+
+const fn parse_version(digits: &str) -> u16 {
+    let bytes = digits.as_bytes();
+    let mut value = 0u16;
+    let mut i = 0;
+    while i < bytes.len() {
+        value = value * 10 + (bytes[i] - b'0') as u16;
+        i += 1;
+    }
+    value
+}
+
 #[plugin_fn]
 pub fn infos() -> FnResult<Json<PluginInformation>> {
     Ok(Json(PluginInformation {
         name: "fanart_images".into(),
         capabilities: vec![PluginType::LookupMetadata],
-        version: 4,
+        version: PLUGIN_VERSION,
         interface_version: 1,
         repo: Some("https://github.com/neckaros/rs-plugin-fanart".to_string()),
         publisher: "neckaros".into(),
@@ -267,6 +282,7 @@ mod tests {
             name: Some("tmdb:550".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         };
         assert_eq!(resolve_movie_id(&movie), Some("550".to_string()));
     }
@@ -277,6 +293,7 @@ mod tests {
             name: Some("imdb:tt0137523".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         };
         assert_eq!(resolve_movie_id(&movie), Some("tt0137523".to_string()));
     }
@@ -287,6 +304,7 @@ mod tests {
             name: Some("Fight Club".to_string()),
             ids: Some(RsIds::from_tmdb(550)),
             page_key: None,
+            ..Default::default()
         };
         assert_eq!(resolve_movie_id(&movie), Some("550".to_string()));
     }
@@ -297,6 +315,7 @@ mod tests {
             name: Some("Fight Club".to_string()),
             ids: Some(RsIds::from_imdb("tt0137523".to_string())),
             page_key: None,
+            ..Default::default()
         };
         assert_eq!(resolve_movie_id(&movie), Some("tt0137523".to_string()));
     }
@@ -307,6 +326,7 @@ mod tests {
             name: Some("Fight Club".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         };
         assert_eq!(resolve_movie_id(&movie), None);
     }
@@ -317,6 +337,7 @@ mod tests {
             name: Some("tvdb:81189".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         };
         assert_eq!(resolve_serie_id(&serie), Some(81189));
     }
@@ -327,6 +348,7 @@ mod tests {
             name: Some("Breaking Bad".to_string()),
             ids: Some(RsIds::from_tvdb(81189)),
             page_key: None,
+            ..Default::default()
         };
         assert_eq!(resolve_serie_id(&serie), Some(81189));
     }
@@ -337,6 +359,7 @@ mod tests {
             name: Some("Breaking Bad".to_string()),
             ids: None,
             page_key: None,
+            ..Default::default()
         };
         assert_eq!(resolve_serie_id(&serie), None);
     }
